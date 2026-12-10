@@ -1,6 +1,61 @@
-<p>
-    <a href="{% url 'learning_logs:index' %}">Learning Log</a> -
-    <a href="{% url 'learning_logs:topics' %}">Topics</a>
-</p>
+{% load django_bootstrap5 %} {% bootstrap_javascript %} {% bootstrap_css %}
 
-{% block content %}{% endblock content %}
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <title>Learning Log</title>
+    </head>
+    <body>
+
+        <nav class="navbar navbar-expand-md navbar-light bg-light mb-4 border">
+            <div class="container-fluid">
+            <a class="navbar-brand" href="{% url 'learning_logs:index' %}">Learning Logs</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="
+            collapse" data-bs-target="#navbarCollapse" aria-controls="
+            navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav me-auto mb-2 mb-md-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'learning_logs:topics' %}">Topics</a>
+                    </li>
+                </ul><!--End of navigation links-->
+                <!--User authentication links-->
+                <ul class="navbar-nav ms-auto mb-2 mb-md-0">
+                    {% if user.is_authenticated %}
+                        <li class="nav-item">
+                            <span class="navbar-text">Hello, {{ user.username }}!</span>
+                        </li>
+                        {% else %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'users:register' %}">Register</a>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'users:login' %}">Login</a>
+                        </li>
+                    {% endif %}
+                </ul><!--End of user authentication links-->
+                {% if user.is_authenticated %}
+                    <form action="{% url 'users:logout' %}" method="post">
+                        {% csrf_token %}
+                        <button class="btn btn-outline-secondary btn-sm">Logout</button>
+                    </form>
+                {% endif %}
+                </div><!--Closes collapsible navigation section-->
+            </div><!--Closes container-fluid div-->
+        </nav><!--End of navigation bar-->
+        <main class="container">
+            <div class="pb-2 mb-2 boder-bottom">
+            {% block page-header %}{% endblock page-header %}
+            </div>
+            <div>
+            {% block content %}{% endblock content %}
+            </div>
+        </main>
+    </body>
+</html>

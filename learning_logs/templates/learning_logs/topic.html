@@ -1,18 +1,28 @@
 {% extends "learning_logs/base.html" %}
 
+{% block page-header %}
+    <h1>Topic: {{ topic.text }}</h1>
+{% endblock page-header %}
+
 {% block content %}
-
-<p>Topics: {{ topic }}</p>
-
-<ul>
+<p>
+    <a href="{% url 'learning_logs:new_entry' topic.id %}">Add a new entry</a>
+</p>
     {% for entry in entries %}
-        <li>
-            <p>{{ entry.date_added|date:"M d, Y H:i" }}</p>
-            <p>{{ entry.text|linebreaks }}</p>
-        </li>
+        <div class="card mb-3">
+            <!--Header with timestamp an edit link-->
+            <h4 class="card-header">
+                {{ entry.date_added|date:"M d, Y H:i" }}
+                <small><a href="{% url 'learning_logs:edit_entry' entry.id %}">
+                    edit entry</a></small>
+            </h4>
+            <!--Body with entry text-->
+            <div class="card-body">
+                {{ entry.text|linebreaks }}
+            </div>
+        </div>
     {% empty %}
-        <li>There are no entries for this topic yet.</li>
+        <p>There are no entries for this topic yet.</p>
     {% endfor %}
-</ul>
 
 {% endblock content %}
